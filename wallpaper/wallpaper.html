@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Silvia Studio — Duvar Kağıdı</title>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#0B0D12;--deep:#07080C;--ember:#FF8A1E;--hot:#FFC24A;--dim:#B05F14;--bone:#E8E6E3;--ash:#8A8F9C;--ashd:#5C6270;--edge:#212734}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:var(--w);height:var(--h);overflow:hidden;background:var(--deep)}
+.wp{position:relative;width:var(--w);height:var(--h);overflow:hidden;
+  background:radial-gradient(ellipse 60% 55% at 50% 50%,#141823 0%,var(--ground) 45%,var(--deep) 100%);font-family:'IBM Plex Mono',monospace;color:var(--ash)}
+/* fine grid */
+.grid{position:absolute;inset:0;background-image:
+  linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:calc(var(--u)*4) calc(var(--u)*4);
+  -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 20%,transparent 85%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 20%,transparent 85%)}
+/* sheared slabs */
+.slabs{position:absolute;inset:-30%;transform:rotate(calc(-19deg - 90deg + 90deg)) skewX(0)}
+.slab{position:absolute;top:0;bottom:0;transform:skewX(-34deg);background:linear-gradient(90deg,rgba(255,255,255,.018),rgba(255,255,255,.04) 50%,rgba(0,0,0,.25));border-right:1px solid rgba(255,140,40,.10)}
+.streak{position:absolute;top:0;bottom:0;width:2px;transform:skewX(-34deg);
+  background:linear-gradient(180deg,transparent 0%,transparent 18%,var(--ember) 40%,var(--hot) 50%,var(--ember) 60%,transparent 82%,transparent 100%);
+  filter:drop-shadow(0 0 calc(var(--u)*.6) var(--ember)) drop-shadow(0 0 calc(var(--u)*1.8) rgba(255,138,30,.55));opacity:.9}
+.streak.thin{width:1px;opacity:.5}
+/* ring */
+.ring{position:absolute;left:50%;top:50%;width:var(--ring);height:var(--ring);transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 0 calc(var(--u)*6) rgba(0,0,0,.6),0 0 0 calc(var(--u)*1.4) rgba(255,255,255,.012)}
+.ring::before{content:"";position:absolute;inset:calc(var(--u)*-2.2);border-radius:50%;border:1px solid rgba(255,255,255,.045)}
+.ring::after{content:"";position:absolute;inset:calc(var(--u)*-2.2);border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,138,30,.55);border-right-color:rgba(255,138,30,.12);transform:rotate(-30deg);filter:drop-shadow(0 0 calc(var(--u)*.5) var(--ember))}
+.ticks{position:absolute;left:50%;top:50%;width:calc(var(--ring) + var(--u)*9);height:calc(var(--ring) + var(--u)*9);transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,255,255,.10) 0 .25deg,transparent .25deg 5deg);
+  -webkit-mask:radial-gradient(circle,transparent calc(50% - var(--u)*.9),#000 calc(50% - var(--u)*.85),#000 50%,transparent 50.1%);mask:radial-gradient(circle,transparent calc(50% - var(--u)*.9),#000 calc(50% - var(--u)*.85),#000 50%,transparent 50.1%)}
+/* glow behind logo */
+.glow{position:absolute;left:50%;top:50%;width:calc(var(--logo)*1.3);height:calc(var(--logo)*.75);transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(255,138,30,.20),rgba(255,138,30,.05) 45%,transparent 70%);filter:blur(calc(var(--u)*2))}
+.logo{position:absolute;left:50%;top:50%;width:var(--logo);transform:translate(-50%,-50%);
+  filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.4) rgba(0,0,0,.85)) drop-shadow(0 0 calc(var(--u)*2.5) rgba(255,138,30,.28))}
+.tag{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-transform:uppercase}
+.sub{top:calc(50% + var(--logo)*.23 + var(--u)*3.2);font-family:'Chakra Petch',sans-serif;font-weight:500;font-size:calc(var(--u)*1.25);letter-spacing:.55em;color:var(--bone);opacity:.78}
+.sub b{color:var(--ember);font-weight:600}
+/* corner HUD */
+.hud{position:absolute;font-size:calc(var(--u)*.78);letter-spacing:.22em;text-transform:uppercase;color:var(--ashd);line-height:1.9}
+.hud .hl{color:var(--ember)}
+.hud .bn{color:var(--ash)}
+.tl{left:var(--m);top:var(--m)} .tr{right:var(--m);top:var(--m);text-align:right}
+.bl{left:var(--m);bottom:var(--m)} .br{right:var(--m);bottom:var(--m);text-align:right}
+.corner{position:absolute;width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);border-color:rgba(255,138,30,.6);border-style:solid;border-width:0}
+.c1{left:calc(var(--m)*.55);top:calc(var(--m)*.55);border-left-width:2px;border-top-width:2px}
+.c2{right:calc(var(--m)*.55);top:calc(var(--m)*.55);border-right-width:2px;border-top-width:2px}
+.c3{left:calc(var(--m)*.55);bottom:calc(var(--m)*.55);border-left-width:2px;border-bottom-width:2px}
+.c4{right:calc(var(--m)*.55);bottom:calc(var(--m)*.55);border-right-width:2px;border-bottom-width:2px}
+.dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#5FBF8A;box-shadow:0 0 .6em #5FBF8A;margin-right:.7em;vertical-align:.05em}
+/* embers */
+.emb{position:absolute;border-radius:50%;background:var(--hot);box-shadow:0 0 6px 1px var(--ember)}
+.grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 55%,rgba(0,0,0,.65) 100%)}
+.projects{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--m) + var(--u)*.2);font-size:calc(var(--u)*.72);letter-spacing:.3em;color:var(--ashd);white-space:nowrap;text-transform:uppercase}
+.projects i{font-style:normal;color:var(--dim);margin:0 .9em}
+/* portrait tweaks */
+.portrait .projects{white-space:normal;width:78%;text-align:center;line-height:2.2}
+.portrait .sub{letter-spacing:.42em}
+.portrait .bl,.portrait .br{display:none}
+.url{text-transform:none;letter-spacing:.12em}
+</style></head>
+<body><div class="wp" id="wp">
+  <div class="grid"></div>
+  <div id="fx" style="position:absolute;inset:0"></div>
+  <div class="ticks"></div>
+  <div class="ring"></div>
+  <div class="glow"></div>
+  <img class="logo" src="../wordmark-v2.png" alt="Silvia Studio">
+  <div class="tag sub">Oyun <b>·</b> Uygulama <b>·</b> Yapay Zekâ</div>
+
+  <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <div class="hud tl"><span class="hl" lang="en">SLV/STD</span> — 2026<br><span class="bn">Bağımsız stüdyo</span><br>Mobil · Web · Yapay zekâ</div>
+  <div class="hud tr"><span class="dot"></span><span class="bn">Google Play'de yayında</span><br><span lang="en">FORGE · Top Speed · Laser Blocks</span><br><span class="hl" lang="en">Done means shipped</span></div>
+  <div class="hud bl">Küçük adımlarla<br>Olmayacaksa baştan söylerim<br><span class="bn">İş mağazada biter</span></div>
+  <div class="hud br">İşletme sistemleri<br>Otomasyon ve iç araçlar<br><span class="hl url" lang="en">f-31-efe.github.io/silvia-studio</span></div>
+  <div class="projects" lang="en">FORGE<i>/</i>Top&nbsp;Speed<i>/</i>Silvia&nbsp;AI<i>/</i>Laser&nbsp;Blocks<i>/</i>Echoes&nbsp;of&nbsp;Time<i>/</i>Mnemo<i>/</i>JARVIS</div>
+  <div class="grain"></div>
+  <div class="vig"></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);
+const W=+q.get('w')||3840,H=+q.get('h')||2160;
+const r=document.documentElement.style, port=H>W;
+const u=Math.min(W,H)/ (port?60:68); // base unit
+r.setProperty('--w',W+'px');r.setProperty('--h',H+'px');r.setProperty('--u',u+'px');
+r.setProperty('--m',(u*(port?3.6:3.4))+'px');
+r.setProperty('--logo',(port?W*.66:Math.min(W*.30,u*26))+'px');
+r.setProperty('--ring',(port?W*.86:u*33)+'px');
+if(port)document.getElementById('wp').classList.add('portrait');
+// deterministic RNG
+let s=26122026;const rnd=()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0)>>>0)/4294967296;
+const fx=document.getElementById('fx');
+// slabs + streaks along the sheared diagonal
+const D=Math.max(W,H);
+const slabs=[[-.30,.14],[-.02,.10],[.30,.16],[.62,.09]];
+slabs.forEach(([x,w])=>{const e=document.createElement('div');e.className='slab';Object.assign(e.style,{left:(W/2+x*D)+'px',width:(w*D)+'px',top:-H*.2+'px',bottom:-H*.2+'px'});fx.appendChild(e)});
+[[.0,1,''],[.11,0,'thin'],[.36,1,''],[-.21,0,'thin'],[.63,0,'thin']].forEach(([x,_,c])=>{const e=document.createElement('div');e.className='streak '+c;
+  Object.assign(e.style,{left:(W/2+x*D)+'px',top:-H*.1+'px',bottom:-H*.1+'px'});fx.appendChild(e)});
+// embers
+for(let i=0;i<70;i++){const e=document.createElement('div');e.className='emb';const z=rnd();const sz=(0.8+z*z*2.6)*u/18;
+  Object.assign(e.style,{left:rnd()*W+'px',top:rnd()*H+'px',width:sz+'px',height:sz+'px',opacity:(.25+rnd()*.7).toFixed(2)});fx.appendChild(e)}
+</script></body></html>
